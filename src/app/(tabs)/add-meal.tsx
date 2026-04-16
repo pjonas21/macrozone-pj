@@ -1,3 +1,4 @@
+import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import {
@@ -21,6 +22,7 @@ export default function AddMealScreen() {
   const handleAddMeal = async () => {
     if (!name || !calories) {
       Alert.alert('Error', 'Please enter a meal name and calories.');
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       return;
     }
 

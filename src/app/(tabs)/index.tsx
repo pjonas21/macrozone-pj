@@ -3,8 +3,11 @@ import RecentMeals from '@/src/components/RecentMeals';
 import { getMeals, Meal } from '@/src/storage/meals';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ScrollView, Text } from 'react-native';
+import { Platform, ScrollView, Text, View } from 'react-native';
+import CopyButton from '../../components/CopyButton';
 import HomeHeader from '../../components/HomeHeader';
+import ReminderToggle from '../../components/ReminderToggle';
+import ShareButton from '../../components/ShareButton';
 import { globalStyles } from '../../styles/global';
 
 export default function HomeScreen() {
@@ -27,11 +30,18 @@ export default function HomeScreen() {
 
   return (
     <ScrollView style={globalStyles.container}>
-      <Text style={globalStyles.title}>MacroZone</Text>
-     <HomeHeader />
+      <View style={globalStyles.header}>
+        <Text style={globalStyles.title}>MacroZone</Text>
+        <ShareButton meals={meals} />
+      </View>
+      <HomeHeader />
       <MacroGrid meals={meals} />
+      <CopyButton meals={meals} />
+      {
+        Platform.OS !== 'android' && <ReminderToggle />
+      }
       <RecentMeals meals={meals} onDelete={loadMeals} />
-      
+
     </ScrollView>
   );
 }
